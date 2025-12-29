@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatPay — Professional Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #030303;
+            --surface: #0f0f12;
+            --primary: #00ffa3;
+            --primary-glow: rgba(0, 255, 163, 0.15);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --sidebar-width: 280px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* --- GLOBAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            height: 100vh; 
+            display: flex; 
+            overflow: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(0, 255, 163, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(0, 209, 255, 0.05) 0%, transparent 40%);
+        }
+
+        /* --- SIDEBAR REFINADA --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(5, 5, 5, 0.4);
+            backdrop-filter: blur(40px);
+            border-right: 1px solid var(--border);
+            display: flex; flex-direction: column;
+            padding: 32px 20px; z-index: 100;
+        }
+
+        .brand {
+            display: flex; align-items: center; gap: 12px; padding: 0 12px 40px;
+            font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px;
+        }
+        
+        .brand-logo {
+            width: 35px; height: 35px;
+            background: linear-gradient(135deg, var(--primary), #fff);
+            border-radius: 10px; display: grid; place-items: center;
+            color: #000; font-size: 1rem;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .nav-link {
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+            color: var(--text-dim); text-decoration: none; font-size: 0.9rem;
+            font-weight: 600; border-radius: 12px; transition: 0.3s;
+            margin-bottom: 6px;
+        }
+
+        .nav-link:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .nav-link.active { 
+            background: rgba(0, 255, 163, 0.08);
+            color: var(--primary);
+            box-shadow: inset 0 0 12px rgba(0, 255, 163, 0.05);
+        }
+        /* --- MAIN LAYOUT --- */
+        .main-content { 
+            flex: 1; padding: 40px 60px; overflow-y: auto; 
+            display: grid; grid-template-columns: 1fr 400px; gap: 50px;
+        }
+
+        .header-title h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 12px; }
+        
+        .url-badge { 
+            background: rgba(255,255,255,0.03); border: 1px solid var(--border); 
+            padding: 10px 18px; border-radius: 100px; display: inline-flex; 
+            align-items: center; gap: 10px; font-size: 0.8rem; color: var(--text-dim);
+            transition: var(--transition);
+        }
+        .url-badge:hover { border-color: var(--primary); color: #fff; }
+
+        /* --- TABS --- */
+        .tab-menu { display: flex; gap: 24px; margin: 40px 0; border-bottom: 1px solid var(--border); }
+        .tab-link { 
+            padding-bottom: 16px; color: var(--text-dim); font-weight: 600; font-size: 0.9rem; 
+            cursor: pointer; transition: var(--transition); position: relative;
+        }
+        .tab-link:hover { color: #fff; }
+        .tab-link.active { color: var(--primary); }
+        .tab-link.active::after {
+            content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; 
+            background: var(--primary); box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* --- CARDS & INPUTS --- */
+        .section-card { 
+            background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); 
+            border-radius: var(--radius-xl); padding: 32px; margin-bottom: 24px;
+        }
+
+        .label { display: block; font-size: 0.7rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+        
+        .input, .textarea, .select { 
+            width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border); 
+            padding: 14px 16px; border-radius: 12px; color: #fff; font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .input:focus, .select:focus { border-color: var(--primary); outline: none; background: rgba(255,255,255,0.06); box-shadow: 0 0 0 4px var(--primary-glow); }
+
+        /* --- GATEWAY STYLE PAYMENT SELECT --- */
+        .payment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+        .pay-option { 
+            background: rgba(255,255,255,0.02); padding: 16px 10px; border-radius: 14px; 
+            border: 1px solid var(--border); display: flex; flex-direction: column;
+            align-items: center; gap: 10px; cursor: pointer; transition: var(--transition);
+            text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--text-dim);
+        }
+        .pay-option i { font-size: 1.4rem; transition: var(--transition); }
+        .pay-option input { display: none; }
+        .pay-option:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+        .pay-option:has(input:checked) { 
+            border-color: var(--primary); background: var(--primary-glow); color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-save { 
+            background: var(--primary); color: #000; border: none; width: 100%;
+            padding: 18px; border-radius: 16px; font-weight: 800; cursor: pointer; 
+            transition: var(--transition); font-size: 1rem;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-save:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 8px 30px var(--primary-glow); }
+
+        /* --- PREVIEW IPHONE --- */
+        .preview-col { position: sticky; top: 40px; height: fit-content; }
+        .iphone-frame { 
+            width: 320px; height: 650px; background: #000; border-radius: 44px; 
+            border: 8px solid #1a1a1a; position: relative; margin: 0 auto;
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8); overflow: hidden;
+        }
+        /* Dynamic Island */
+        .iphone-frame::before {
+            content: ''; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+            width: 80px; height: 25px; background: #000; border-radius: 20px; z-index: 10;
+        }
+
+        #mini-checkout { height: 100%; padding: 45px 20px 20px; background: #fff; color: #000; overflow-y: auto; transition: var(--transition); }
+        #mini-checkout.dark-mode { background: #0c0c0d; color: #fff; }
+
+        .btn-preview-cta { transition: var(--transition); cursor: default; }
+
+        /* Animation Classes */
+        .tab-content { display: none; animation: fadeInScale 0.4s ease forwards; }
+        .tab-content.active { display: block; }
+        
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.98) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+    <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-cat"></i></div>
+        <span>CATPAY <span style="font-weight: 300; opacity: 0.5;">GLOBAL</span></span>
+    </div>
+    
+    <nav>
+        <a href="/dashboard" class="nav-link"><i class="fa-solid fa-grip"></i> Dashboard</a>
+        
+        <a href="/produtos" class="nav-link"><i class="fa-solid fa-box"></i> Meus Produtos</a>
+        <a href="/vendas" class="nav-link"><i class="fa-solid fa-chart-line"></i> Vendas</a>
+        <a href="/sacar" class="nav-link"><i class="fa-solid fa-wallet"></i> Saques</a>
+        <a href="/api" class="nav-link"><i class="fa-solid fa-code"></i> API & Webhooks</a>
+    </nav>
+
+    <div style="margin-top: auto; padding: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+            <span style="width: 8px; height: 8px; background: #444; border-radius: 50%;"></span>
+            <span style="font-size: 0.65rem; font-weight: 700; color: var(--text-dim); letter-spacing: 1px;">LATAM SERVER ACTIVE</span>
+        </div>
+        <div style="font-size: 0.7rem; color: var(--text-dim);">Latência: 24ms</div>
+    </div>
+</aside>
+    <main class="main-content">
+        <div class="editor-col">
+            <header>
+                <p style="color: var(--primary); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 8px;">Editor de Experiência</p>
+                <h1>{{ produto.nome }}</h1>
+                <div class="url-badge" onclick="copyUrl()" style="cursor: pointer;">
+                    <i class="fa-solid fa-link"></i>
+                    <span id="checkout-url">{{ checkout_url }}</span>
+                    <i class="fa-regular fa-copy"></i>
+                </div>
+            </header>
+
+            <div class="tab-menu">
+                <div class="tab-link active" data-tab="aba-membros">Membros</div>
+                <div class="tab-link" data-tab="aba-dados">Informações</div>
+                <div class="tab-link" data-tab="aba-design">Design</div>
+                <div class="tab-link" data-tab="aba-pixel">Rastreamento</div>
+            </div>
+
+            <form id="checkout-form" action="{{ url_for('editar_produto', id=produto.id) }}" method="POST" enctype="multipart/form-data">
+                
+                <div id="aba-membros" class="tab-content active">
+                    <div class="section-card">
+                        <label class="label">Novo Conteúdo</label>
+                        <input type="text" form="form-extra" name="titulo" class="input" placeholder="Ex: Aula 01 - Introdução">
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+                            <select form="form-extra" name="tipo" class="select" id="tipo-entrega">
+                                <option value="arquivo">📁 Arquivo</option>
+                                <option value="texto">📝 Texto / Link</option>
+                            </select>
+                            <div id="campo-arquivo">
+                                <input type="file" form="form-extra" name="arquivo_midia" class="input">
+                            </div>
+                        </div>
+
+                        <div id="campo-texto" style="display:none; margin-top:12px;">
+                            <textarea form="form-extra" name="conteudo_texto" class="textarea" rows="3" placeholder="Insira o link ou texto..."></textarea>
+                        </div>
+
+                        <button type="submit" form="form-extra" class="btn-save" style="margin-top:20px; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border);">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Hospedar Conteúdo
+                        </button>
+                    </div>
+
+                    <div class="section-card">
+                        <label class="label">Entregáveis Ativos</label>
+                        {% for item in produto.conteudos %}
+                        <div style="background: rgba(255,255,255,0.02); padding: 14px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.9rem;"><i class="fa-solid fa-circle-check" style="color:var(--primary); margin-right: 10px;"></i> {{ item.titulo }}</span>
+                            <span style="opacity:0.4; font-size:0.7rem; font-weight: 700;">{{ item.tipo.upper() }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div id="aba-dados" class="tab-content">
+                    <div class="section-card">
+                        <label class="label">Nome da Oferta</label>
+                        <input type="text" name="nome" id="in-nome" class="input" value="{{ produto.nome }}">
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                            <div>
+                                <label class="label">Preço (R$)</label>
+                                <input type="number" step="0.01" name="preco" id="in-preco" class="input" value="{{ produto.preco }}">
+                            </div>
+                            <div>
+                                <label class="label">Garantia (Dias)</label>
+                                <input type="number" name="garantia" id="in-garantia" class="input" value="7" min="5">
+                            </div>
+                        </div>
+
+                        <div style="margin-top:15px;">
+                            <label class="label">Descrição</label>
+                            <textarea name="descricao" id="in-desc" class="textarea" rows="3">{{ produto.descricao }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <label class="label">Métodos de Pagamento (Gateway)</label>
+                        <div class="payment-grid">
+                            <label class="pay-option">
+                                <input type="checkbox" name="pay_pix" id="check-pix" checked>
+                                <i class="fa-brands fa-pix"></i>
+                                PIX
+                            </label>
+                            <label class="pay-option">
+                                <input type="checkbox" name="pay_card" id="check-card" checked>
+                                <i class="fa-solid fa-credit-card"></i>
+                                Cartão
+                            </label>
+                            <label class="pay-option">
+                                <input type="checkbox" name="pay_boleto" id="check-boleto">
+                                <i class="fa-solid fa-barcode"></i>
+                                Boleto
+                            </label>
+                        </div>
+
+                        <div id="box-parcelas" style="margin-top: 20px;">
+                            <label class="label">Parcelamento Máximo</label>
+                            <select name="max_parcelas" id="in-parcelas" class="select">
+                                <option value="1">Somente à vista</option>
+                                <option value="3">Até 3x</option>
+                                <option value="6">Até 6x</option>
+                                <option value="12" selected>Até 12x</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <label class="label">Capa do Produto</label>
+                        <input type="file" name="imagem" id="in-img" class="input">
+                    </div>
+                </div>
+
+                <div id="aba-design" class="tab-content">
+                    <div class="section-card">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                            <div>
+                                <label class="label">Cor de Destaque</label>
+                                <input type="color" name="cor_checkout" id="in-cor" value="{{ produto.cor_checkout }}" style="height:50px; cursor:pointer; padding: 4px; background: transparent; border: 1px solid var(--border); border-radius: 12px;">
+                            </div>
+                            <div>
+                                <label class="label">Arredondamento</label>
+                                <input type="range" name="border_radius" id="in-radius" min="0" max="24" value="{{ produto.border_radius }}" class="input" style="height: 50px;">
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top:20px;">
+                            <label class="label">Tema Visual</label>
+                            <select name="tema_dark" id="in-tema" class="select">
+                                <option value="true" {% if produto.tema_dark %}selected{% endif %}>🌙 Dark Elegance</option>
+                                <option value="false" {% if not produto.tema_dark %}selected{% endif %}>☀️ Light Clean</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-top:20px;">
+                            <label class="label">Texto do Botão de Compra</label>
+                            <input type="text" name="texto_botao" id="in-texto-btn" class="input" value="{{ produto.texto_botao }}">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="aba-pixel" class="tab-content">
+                    <div class="section-card">
+                        <label class="label">Scripts Head / Pixel</label>
+                        <textarea name="scripts_custom" class="textarea" rows="10" style="font-family: monospace; font-size: 0.8rem;" placeholder="">{{ produto.scripts_custom }}</textarea>
+                    </div>
+                </div>
+
+                <div style="position: sticky; bottom: 0; padding: 25px 0; background: var(--bg); z-index: 10;">
+                    <button type="submit" class="btn-save">
+                        <i class="fa-solid fa-check-double"></i> Salvar e Publicar
+                    </button>
+                </div>
+            </form>
+            
+            <form id="form-extra" action="{{ url_for('adicionar_conteudo', id=produto.id) }}" method="POST" enctype="multipart/form-data" style="display:none;"></form>
+        </div>
+
+        <div class="preview-col">
+            <p class="label" style="text-align: center; margin-bottom: 15px;"><i class="fa-solid fa-eye"></i> Visualização ao vivo</p>
+            <div class="iphone-frame">
+                <div id="mini-checkout" class="{% if produto.tema_dark %}dark-mode{% endif %}">
+                    <div id="prev-capa" style="width:100%; height:160px; background: url('{{ produto.imagem_url }}') center/cover; border-radius:14px; margin-bottom:18px; background-color: #f1f5f9;"></div>
+                    
+                    <h2 id="prev-nome" style="font-size:1.3rem; font-weight: 800; margin-bottom:4px; letter-spacing: -0.5px;">{{ produto.nome }}</h2>
+                    <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 20px;">
+                        <span style="font-size: 0.7rem; color: #10b981; font-weight: 700; background: rgba(16, 185, 129, 0.1); padding: 4px 8px; border-radius: 6px;">
+                            <i class="fa-solid fa-shield-check"></i> <span id="prev-garantia-valor">7</span> dias de garantia
+                        </span>
+                    </div>
+                    
+                    <div id="prev-preco" style="font-size:1.8rem; font-weight:900; margin-bottom: 2px;">
+                        R$ {{ "%.2f"|format(produto.preco) }}
+                    </div>
+                    <div id="prev-parcelas-txt" style="font-size: 0.75rem; opacity: 0.6; margin-bottom: 20px; font-weight: 500;">Ou em até 12x no cartão</div>
+                    
+                    <p id="prev-desc" style="font-size:0.8rem; opacity:0.7; line-height:1.5; margin-bottom: 24px;">{{ produto.descricao }}</p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;">
+                        <div style="background: rgba(128,128,128,0.08); padding:14px; border-radius:12px; font-size:0.75rem; border: 1px solid rgba(128,128,128,0.1); color: inherit;">
+                            Nome Completo
+                        </div>
+                        <div style="background: rgba(128,128,128,0.08); padding:14px; border-radius:12px; font-size:0.75rem; border: 1px solid rgba(128,128,128,0.1); color: inherit;">
+                            E-mail
+                        </div>
+                    </div>
+
+                    <div id="prev-btn-cta" class="btn-preview-cta" 
+                         style="background:{{ produto.cor_checkout }}; border-radius:{{ produto.border_radius }}px; color: #000; padding: 16px; text-align: center; font-weight: 800; font-size: 0.9rem;">
+                        {{ produto.texto_botao }}
+                    </div>
+
+                    <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px; font-size: 1.1rem; opacity: 0.6;" id="prev-icons">
+                        <i class="fa-brands fa-pix" id="icon-pix-prev"></i>
+                        <i class="fa-solid fa-credit-card" id="icon-card-prev"></i>
+                        <i class="fa-solid fa-barcode" id="icon-boleto-prev" style="display:none;"></i>
+                    </div>
+                    
+                    <p style="text-align:center; font-size:0.6rem; margin-top:25px; opacity:0.4; font-weight: 700;">
+                        <i class="fa-solid fa-lock"></i> PAGAMENTO PROCESSADO PELA CATPAY
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Lógica de Abas
+        document.querySelectorAll('.tab-link').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab-link').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Toggle Upload
+        document.getElementById('tipo-entrega').addEventListener('change', function() {
+            document.getElementById('campo-arquivo').style.display = this.value === 'arquivo' ? 'block' : 'none';
+            document.getElementById('campo-texto').style.display = this.value === 'texto' ? 'block' : 'none';
+        });
+
+        // LIVE PREVIEW ENGINE
+        const inputs = {
+            nome: document.getElementById('in-nome'),
+            preco: document.getElementById('in-preco'),
+            desc: document.getElementById('in-desc'),
+            cor: document.getElementById('in-cor'),
+            radius: document.getElementById('in-radius'),
+            tema: document.getElementById('in-tema'),
+            btn: document.getElementById('in-texto-btn'),
+            garantia: document.getElementById('in-garantia'),
+            parcelas: document.getElementById('in-parcelas'),
+            pix: document.getElementById('check-pix'),
+            card: document.getElementById('check-card'),
+            boleto: document.getElementById('check-boleto')
+        };
+
+        const updatePreview = () => {
+            document.getElementById('prev-nome').innerText = inputs.nome.value;
+            document.getElementById('prev-preco').innerText = 'R$ ' + (parseFloat(inputs.preco.value) || 0).toFixed(2);
+            document.getElementById('prev-desc').innerText = inputs.desc.value;
+            document.getElementById('prev-btn-cta').style.backgroundColor = inputs.cor.value;
+            document.getElementById('prev-btn-cta').style.borderRadius = inputs.radius.value + 'px';
+            document.getElementById('prev-btn-cta').innerText = inputs.btn.value;
+            document.getElementById('prev-garantia-valor').innerText = inputs.garantia.value;
+            
+            // Parcelas logic
+            const p = inputs.parcelas.value;
+            document.getElementById('prev-parcelas-txt').innerText = p > 1 ? `Ou em até ${p}x no cartão` : 'Pagamento somente à vista';
+            
+            // Dark Mode toggle
+            if(inputs.tema.value === 'true') document.getElementById('mini-checkout').classList.add('dark-mode');
+            else document.getElementById('mini-checkout').classList.remove('dark-mode');
+
+            // Icons payment toggle
+            document.getElementById('icon-pix-prev').style.display = inputs.pix.checked ? 'block' : 'none';
+            document.getElementById('icon-card-prev').style.display = inputs.card.checked ? 'block' : 'none';
+            document.getElementById('icon-boleto-prev').style.display = inputs.boleto.checked ? 'block' : 'none';
+        };
+
+        Object.values(inputs).forEach(input => {
+            input.addEventListener('input', updatePreview);
+            input.addEventListener('change', updatePreview);
+        });
+
+        function copyUrl() {
+            const url = document.getElementById('checkout-url').innerText;
+            navigator.clipboard.writeText(url);
+            // Simples notificação visual no próprio badge
+            const badge = document.querySelector('.url-badge');
+            badge.style.borderColor = 'var(--primary)';
+            setTimeout(() => badge.style.borderColor = 'var(--border)', 1000);
+        }
+    </script>
+</body>
+</html>

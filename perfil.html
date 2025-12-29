@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Perfil — CatPay Global</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #030303;
+            --primary: #00f295;
+            --secondary: #8b5cf6;
+            --glass: rgba(15, 15, 15, 0.7);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #fcfcfc;
+            --text-dim: #71717a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .ambient-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+        .blob {
+            position: absolute; width: 400px; height: 400px; background: var(--secondary);
+            filter: blur(120px); opacity: 0.1; border-radius: 50%; top: -10%; left: -10%;
+        }
+
+        .profile-container {
+            width: 100%;
+            max-width: 500px;
+            padding: 24px;
+            padding-bottom: 100px;
+        }
+
+        /* --- HEADER & VOLTAR --- */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .btn-back {
+            width: 45px; height: 45px;
+            border-radius: 15px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            color: white;
+            display: grid; place-items: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-back:active { transform: scale(0.9); }
+
+        /* --- AVATAR SECTION --- */
+        .profile-hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 120px; height: 120px;
+            margin: 0 auto 16px;
+        }
+
+        .avatar-img {
+            width: 100%; height: 100%;
+            border-radius: 40px;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            padding: 4px;
+            background: var(--bg);
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: -5px; right: -5px;
+            background: var(--primary);
+            color: black;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            border: 3px solid var(--bg);
+        }
+
+        /* --- SCORE SECTION (O "GOOD PLAYER") --- */
+        .score-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .score-circle {
+            position: relative;
+            width: 150px; height: 80px;
+            margin: 0 auto;
+            overflow: hidden; /* Corta o círculo para virar um arco */
+        }
+
+        .score-arc {
+            width: 150px; height: 150px;
+            border: 12px solid #111;
+            border-top-color: var(--primary);
+            border-right-color: var(--primary);
+            border-radius: 50%;
+            transform: rotate(45deg); /* Ajuste conforme o score do usuário */
+        }
+
+        .score-value {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            font-size: 1.8rem; font-weight: 800;
+        }
+
+        .player-status {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- INFO LIST --- */
+        .info-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-item {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 18px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .info-icon {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            display: grid; place-items: center;
+            color: var(--text-dim);
+        }
+
+        .info-content label {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .info-content span {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .btn-edit {
+            width: 100%;
+            padding: 16px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 18px;
+            font-weight: 800;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"><div class="blob"></div></div>
+
+    <div class="profile-container">
+        
+        <div class="top-nav">
+            <a href="javascript:history.back()" class="btn-back">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+            <h3 style="font-weight: 800; font-size: 1.1rem;">Meu Perfil</h3>
+            <div style="width: 45px;"></div> </div>
+
+        <section class="profile-hero">
+            <div class="avatar-wrapper">
+                <img src="https://ui-avatars.com/api/?name={{ current_user.nome }}&background=8b5cf6&color=fff" class="avatar-img">
+                <div class="status-badge">VERIFICADO</div>
+            </div>
+            <h2 style="font-size: 1.4rem; font-weight: 800;">{{ current_user.nome }}</h2>
+            <p style="color: var(--text-dim); font-size: 0.8rem;">Membro desde Jan 2024</p>
+        </section>
+
+        <section class="score-card">
+            <span style="font-size: 0.7rem; color: var(--text-dim); font-weight: 800; display: block; margin-bottom: 20px;">TRUST SCORE CATPAY</span>
+            
+            <div class="score-circle">
+                <div class="score-arc"></div>
+                <div class="score-value">982</div>
+            </div>
+            
+            <div class="player-status">
+                <i class="fas fa-crown"></i> ELITE MERCHANT
+            </div>
+            
+            <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 10px; line-height: 1.4;">
+                Seu score está excelente! Você é considerado um <b>ótimo player</b> no ecossistema. Menores taxas aplicadas.
+            </p>
+        </section>
+
+        <div class="info-group">
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                <div class="info-content">
+                    <label>E-mail Principal</label>
+                    <span>{{ current_user.email }}</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-phone"></i></div>
+                <div class="info-content">
+                    <label>WhatsApp / Contato</label>
+                    <span>+55 (11) 99999-0000</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-fingerprint"></i></div>
+                <div class="info-content">
+                    <label>ID da Conta</label>
+                    <span style="font-family: monospace;">{{ current_user.id }}</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-shield-halved"></i></div>
+                <div class="info-content">
+                    <label>Segurança</label>
+                    <span>Autenticação 2FA Ativa</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-edit">
+            <i class="fas fa-pen-to-square" style="margin-right: 8px;"></i> Editar Perfil
+        </button>
+
+    </div>
+
+</body>
+</html>

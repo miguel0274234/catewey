@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatPay — Gestão de Ativos</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #030303;
+            --surface: #0a0a0c;
+            --surface-hover: #121215;
+            --primary: #00ffa3;
+            --primary-glow: rgba(0, 255, 163, 0.25);
+            --primary-soft: rgba(0, 255, 163, 0.1);
+            --border: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --sidebar-width: 260px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            background-image: 
+                radial-gradient(circle at 50% -10%, rgba(0, 255, 163, 0.12) 0%, transparent 40%);
+        }
+
+        /* --- SIDEBAR (MANTIDA CONFORME SOLICITADO) --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(5, 5, 5, 0.4);
+            backdrop-filter: blur(40px);
+            border-right: 1px solid var(--border);
+            display: flex; flex-direction: column;
+            padding: 32px 20px; z-index: 100;
+        }
+
+        .brand {
+            display: flex; align-items: center; gap: 12px; padding: 0 12px 40px;
+            font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px;
+        }
+        
+        .brand-logo {
+            width: 35px; height: 35px;
+            background: linear-gradient(135deg, var(--primary), #fff);
+            border-radius: 10px; display: grid; place-items: center;
+            color: #000; font-size: 1rem;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .nav-link {
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+            color: var(--text-dim); text-decoration: none; font-size: 0.9rem;
+            font-weight: 600; border-radius: 12px; transition: 0.3s;
+            margin-bottom: 6px;
+        }
+
+        .nav-link:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .nav-link.active { 
+            background: rgba(0, 255, 163, 0.08);
+            color: var(--primary);
+            box-shadow: inset 0 0 12px rgba(0, 255, 163, 0.05);
+        }
+
+        /* --- CONTEÚDO --- */
+        .main-container { flex: 1; padding: 48px 64px; overflow-y: auto; }
+
+        .header-flex {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            margin-bottom: 48px;
+        }
+        .title-area h1 { font-size: 2.5rem; font-weight: 900; letter-spacing: -1.5px; margin-bottom: 6px; }
+        .title-area p { color: var(--text-dim); font-size: 1rem; }
+
+        .btn-create {
+            background: #fff; color: #000; border: none; padding: 16px 28px;
+            border-radius: 16px; font-weight: 800; cursor: pointer;
+            transition: var(--transition); display: flex; align-items: center; gap: 10px;
+            font-size: 0.9rem; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .btn-create:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255,255,255,0.15); }
+
+        /* --- GRID E CARDS --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 24px;
+            transition: var(--transition);
+            display: flex; flex-direction: column;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-soft);
+            background: var(--surface-hover);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .img-container {
+            width: 100%; height: 220px; background: #050505;
+            border-radius: 20px; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; border: 1px solid rgba(255,255,255,0.02);
+        }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- MODAL REESTILIZADO --- */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(20px); display: none; align-items: center;
+            justify-content: center; z-index: 1000; opacity: 0; transition: 0.4s;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+
+        .modal-content {
+            background: #0d0d0f; width: 95%; max-width: 550px;
+            padding: 48px; border-radius: 32px; border: 1px solid var(--border);
+            transform: translateY(30px); transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            max-height: 90vh; overflow-y: auto;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+
+        .field-group { margin-bottom: 24px; }
+        .field-label {
+            display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-dim);
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+        }
+
+        .field {
+            width: 100%; background: #050505; border: 1px solid var(--border);
+            padding: 16px 20px; border-radius: 16px; color: #fff;
+            transition: 0.3s; font-size: 1rem;
+        }
+        .field:focus { border-color: var(--primary); outline: none; background: #000; box-shadow: 0 0 20px var(--primary-soft); }
+
+        /* --- NOVO SELETOR DE TIPO (BOTOES SMART) --- */
+        .type-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+            margin-top: 10px;
+        }
+
+        .type-card {
+            background: #050505; border: 1px solid var(--border);
+            padding: 16px; border-radius: 16px; cursor: pointer;
+            transition: var(--transition); display: flex; align-items: center; gap: 12px;
+            position: relative; overflow: hidden;
+        }
+
+        .type-card i {
+            width: 40px; height: 40px; background: rgba(255,255,255,0.03);
+            border-radius: 10px; display: grid; place-items: center; color: var(--text-dim);
+        }
+
+        .type-card span { font-size: 0.85rem; font-weight: 700; color: var(--text-dim); }
+
+        .type-card:hover { border-color: rgba(255,255,255,0.1); background: #080808; }
+
+        /* Radio oculto para funcionar com o form */
+        .type-card input { position: absolute; opacity: 0; }
+
+        .type-card.selected {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+        .type-card.selected i { background: var(--primary); color: #000; }
+        .type-card.selected span { color: #fff; }
+
+        /* TOAST */
+        #toastMsg {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #fff; color: #000; padding: 18px 28px; border-radius: 20px;
+            font-weight: 800; transform: translateY(150%);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 9999; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            display: flex; align-items: center; gap: 12px;
+        }
+        #toastMsg.show { transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-container { padding: 32px 20px; }
+            .type-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo"><i class="fa-solid fa-cat"></i></div>
+            <span>CATPAY <span style="font-weight: 300; opacity: 0.5;">GLOBAL</span></span>
+        </div>
+        
+        <nav>
+            <a href="/dashboard" class="nav-link"><i class="fa-solid fa-grip"></i> Dashboard</a>
+            <a href="/produtos" class="nav-link active"><i class="fa-solid fa-box"></i> Meus Produtos</a>
+            <a href="/vendas" class="nav-link"><i class="fa-solid fa-chart-line"></i> Vendas</a>
+            <a href="/sacar" class="nav-link"><i class="fa-solid fa-wallet"></i> Saques</a>
+            <a href="/api" class="nav-link"><i class="fa-solid fa-code"></i> API & Webhooks</a>
+        </nav>
+
+        <div style="margin-top: auto; padding: 20px; background: rgba(0,255,163,0.03); border: 1px solid var(--primary-soft); border-radius: 20px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="width: 8px; height: 8px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 10px var(--primary);"></span>
+                <span style="font-size: 0.65rem; font-weight: 800; color: var(--primary); letter-spacing: 1px;">SISTEMA ONLINE</span>
+            </div>
+            <div style="font-size: 0.7rem; color: var(--text-dim);">Região: São Paulo (SA-1)</div>
+        </div>
+    </aside>
+
+    <main class="main-container">
+        <header class="header-flex">
+            <div class="title-area">
+                <h1>Produtos</h1>
+                <p>Crie e gerencie seus ativos digitais e físicos.</p>
+            </div>
+            <button class="btn-create" onclick="openModal()">
+                <i class="fa-solid fa-plus"></i> Novo Ativo
+            </button>
+        </header>
+
+        <div class="product-grid" id="mainGrid">
+            {% if produtos %}
+                {% for produto in produtos %}
+                <div class="product-card" data-title="{{ produto.nome|lower }}">
+                    <div class="img-container">
+                        {% if produto.imagem_url %}
+                            <img src="{{ produto.imagem_url }}" alt="Produto">
+                        {% else %}
+                            <i class="fa-solid fa-cube" style="font-size: 3rem; color: #1a1a1f;"></i>
+                        {% endif %}
+                    </div>
+                    <div class="info-area">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 8px;">{{ produto.nome }}</h3>
+                        <p style="color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; height: 45px; overflow: hidden;">{{ produto.descricao or 'Nenhuma descrição detalhada fornecida.' }}</p>
+                    </div>
+                    <div class="card-footer" style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="font-size: 0.65rem; color: var(--text-dim); font-weight: 800; display: block;">PREÇO FINAL</span>
+                            <b style="font-size: 1.4rem;">R$ {{ "{:,.2f}".format(produto.preco).replace(',', 'v').replace('.', ',').replace('v', '.') }}</b>
+                        </div>
+                        <a href="{{ url_for('editar_produto', id=produto.id) }}" class="btn-icon" style="width: 48px; height: 48px; background: var(--surface-hover); border-radius: 14px; display: grid; place-items: center; color: var(--primary); border: 1px solid var(--border);">
+                            <i class="fa-solid fa-sliders"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div style="grid-column: 1/-1; text-align: center; padding: 100px 0;">
+                    <div style="width: 100px; height: 100px; background: var(--surface); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 24px;">
+                        <i class="fa-solid fa-cloud-moon" style="font-size: 2.5rem; color: var(--text-dim); opacity: 0.2;"></i>
+                    </div>
+                    <h2 style="font-size: 1.5rem; font-weight: 800;">Tudo vazio por aqui</h2>
+                    <p style="color: var(--text-dim); margin-top: 10px;">Clique em "Novo Ativo" para começar sua jornada.</p>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalCad">
+        <div class="modal-content">
+            <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 32px; letter-spacing: -1px;">Novo Ativo</h2>
+            
+            <form action="{{ url_for('novo_produto') }}" method="POST" id="productForm">
+                <div class="field-group">
+                    <label class="field-label">Identificação do Ativo</label>
+                    <input type="text" name="nome" class="field" placeholder="Ex: Curso High Ticket ou iPhone 15" required>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Valor de Mercado (BRL)</label>
+                    <input type="text" name="preco" class="field" id="moedaInput" placeholder="R$ 0,00" style="font-family: monospace; font-size: 1.2rem; font-weight: 700; color: var(--primary);" required>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Detalhes do Produto</label>
+                    <textarea name="descricao" class="field" style="height: 100px; resize: none;" placeholder="Descreva os benefícios e o que o cliente recebe..."></textarea>
+                </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Categoria do Produto</label>
+                        <div class="type-grid">
+                            <div class="type-card" onclick="selectType(this, 'infroproduto')">
+                                <input type="radio" name="tipodeproduto" value="infroproduto" required>
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                <span>Infoproduto</span>
+                            </div>
+                            <div class="type-card" onclick="selectType(this, 'fisico')">
+                                <input type="radio" name="tipodeproduto" value="fisico">
+                                <i class="fa-solid fa-truck-fast"></i>
+                                <span>Físico</span>
+                            </div>
+                            <div class="type-card" onclick="selectType(this, 'apenas_pagamento')">
+                                <input type="radio" name="tipodeproduto" value="apenas_pagamento">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>Express</span>
+                            </div>
+                            <div class="type-card" onclick="selectType(this, 'link_email')">
+                                <input type="radio" name="tipodeproduto" value="link_email">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                                <span>Link via E-mail</span>
+                            </div>
+                           
+                        </div>
+                    </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 16px; margin-top: 40px;">
+                    <button type="button" class="btn-create" style="background: transparent; color: #fff; border: 1px solid var(--border);" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-create" style="justify-content: center; background: var(--primary);">
+                        <i class="fa-solid fa-check"></i> Finalizar e Publicar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastMsg"><i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> <span id="toastText">Operação realizada!</span></div>
+
+    <script>
+        function openModal() { 
+            const modal = document.getElementById('modalCad');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+        }
+
+        function closeModal() { 
+            const modal = document.getElementById('modalCad');
+            modal.classList.remove('active');
+            setTimeout(() => modal.style.display = 'none', 400);
+        }
+
+        // Sistema de seleção dos cards
+        function selectType(element, value) {
+            // Remove seleção de todos
+            document.querySelectorAll('.type-card').forEach(card => card.classList.remove('selected'));
+            // Adiciona ao selecionado
+            element.classList.add('selected');
+            // Marca o radio button interno
+            element.querySelector('input').checked = true;
+        }
+
+        window.onclick = (e) => { if(e.target.id === 'modalCad') closeModal(); }
+
+        document.getElementById('moedaInput').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = (value / 100).toFixed(2) + '';
+            value = value.replace(".", ",").replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+            e.target.value = "R$ " + value;
+        });
+
+        function showToast(text) {
+            const t = document.getElementById('toastMsg');
+            document.getElementById('toastText').innerText = text;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 4000);
+        }
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            showToast("{{ messages[0] }}");
+          {% endif %}
+        {% endwith %}
+    </script>
+</body>
+</html>

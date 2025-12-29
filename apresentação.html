@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATEWEY | Gateway de Alta Performance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand-green: #00FF88;
+            --dark-bg: #030303;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .bg-mesh {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 255, 136, 0.12) 0, transparent 40%), 
+                radial-gradient(at 100% 100%, rgba(0, 255, 136, 0.08) 0, transparent 40%);
+        }
+        .glass {
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .btn-primary {
+            background: var(--brand-green);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.6);
+        }
+        .card-neo {
+            background: linear-gradient(145deg, rgba(20,20,20,0.9) 0%, rgba(5,5,5,1) 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+        }
+        .card-neo:hover {
+            border-color: var(--brand-green);
+            transform: translateY(-5px);
+        }
+        #mobile-menu { transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .menu-open { transform: translateX(0) !important; }
+        .text-glow { text-shadow: 0 0 20px rgba(0, 255, 136, 0.4); }
+    </style>
+</head>
+<body class="antialiased bg-mesh">
+
+    <header class="fixed w-full z-[100] glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <img src="scr/icones/catpay__6_-removebg-preview.png" alt="CATEWEY Logo" class="w-10 h-10 object-contain">
+                <span class="text-2xl font-black tracking-tighter italic">CATEWEY</span>
+            </a>
+            
+            <nav class="hidden md:flex gap-8 text-[11px] uppercase tracking-[0.2em] font-bold text-gray-400">
+                <a href="#solucoes" class="hover:text-[#00FF88] transition">Soluções</a>
+                <a href="#tecnologia" class="hover:text-[#00FF88] transition">Tecnologia</a>
+                <a href="#developers" class="hover:text-[#00FF88] transition">Documentação</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button class="btn-primary text-black px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest">
+                    LISTA VIP 10/01
+                </button>
+                <button class="md:hidden text-[#00FF88]" onclick="toggleMenu()">
+                    <i data-lucide="menu" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[90] bg-black translate-x-full md:hidden flex flex-col items-center justify-center gap-8 text-2xl font-bold">
+        <a href="#solucoes" onclick="toggleMenu()">SOLUÇÕES</a>
+        <a href="#tecnologia" onclick="toggleMenu()">TECNOLOGIA</a>
+        <button class="btn-primary text-black px-10 py-4 rounded-full text-lg font-black">ENTRAR NA CATEWEY</button>
+    </div>
+
+    <section class="relative pt-48 pb-20 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+            <div class="flex-1 text-center lg:text-left">
+                <div data-aos="fade-right" class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-[#00FF88]/20 text-[#00FF88] text-[10px] font-bold mb-8 uppercase tracking-widest">
+                    <span class="flex h-2 w-2 rounded-full bg-[#00FF88] animate-pulse"></span>
+                    Gateway exclusivo para Infoprodutores
+                </div>
+                <h1 data-aos="fade-right" data-aos-delay="100" class="text-5xl md:text-8xl font-extrabold tracking-tighter mb-8 leading-[0.9]">
+                    A máquina de <br> 
+                    <span class="text-[#00FF88] text-glow">Escala Infinita.</span>
+                </h1>
+                <p data-aos="fade-right" data-aos-delay="200" class="text-gray-400 text-lg md:text-xl max-w-xl mb-12 font-light leading-relaxed">
+                    Mais que um gateway, um ecossistema completo. Checkout personalizado, Upsell em 1 clique e dashboard em tempo real. Lançamento oficial 10.01.2025.
+                </p>
+                <div data-aos="fade-up" data-aos-delay="300" class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <button class="btn-primary px-10 py-5 rounded-2xl text-black font-black text-lg">QUERO ME CADASTRAR</button>
+                    <button class="px-10 py-5 rounded-2xl glass border-white/10 font-bold hover:bg-white/5 transition">Ver Demonstração</button>
+                </div>
+            </div>
+
+            <div data-aos="zoom-in" class="flex-1 relative">
+                <div class="absolute -inset-4 bg-[#00FF88]/20 blur-[100px] rounded-full"></div>
+                <img src="scr/imagens/image (2).png" alt="Dashboard Catewey" class="relative z-10 w-full rounded-3xl border border-white/10 shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 border-y border-white/5 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-center text-gray-500 text-[10px] uppercase tracking-[0.4em] mb-12">Tecnologia compatível com</p>
+            <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-40 grayscale">
+                <img src="assets/img/brands/visa.png" alt="Visa" class="h-8">
+                <img src="assets/img/brands/mastercard.png" alt="Mastercard" class="h-10">
+                <img src="assets/img/brands/pix.png" alt="Pix" class="h-8">
+                <img src="assets/img/brands/pci.png" alt="PCI Security" class="h-12">
+            </div>
+        </div>
+    </section>
+
+    <section id="solucoes" class="py-32 px-6 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-6xl font-black mb-6 italic italic">TUDO EM UM SÓ LUGAR.</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">Desenvolvemos o que o infoprodutor realmente precisa para faturar 7 dígitos.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div data-aos="fade-up" class="card-neo p-8 rounded-[2rem]">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="layout" class="text-[#00FF88]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-tighter">Checkout Personalizado</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed font-light italic">Altere cores, campos e adicione depoimentos para aumentar sua conversão em até 35%.</p>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="100" class="card-neo p-8 rounded-[2rem]">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="zap" class="text-[#00FF88]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-tighter">One-Click Upsell</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed font-light italic">Venda mais para o mesmo cliente sem que ele precise digitar o cartão novamente.</p>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="200" class="card-neo p-8 rounded-[2rem]">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="users" class="text-[#00FF88]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-tighter">Área de Membros</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed font-light italic">Hospede seus cursos diretamente na CATEWEY com entrega automática pós-pagamento.</p>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="300" class="card-neo p-8 rounded-[2rem]">
+                    <div class="w-12 h-12 bg-[#00FF88]/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="pie-chart" class="text-[#00FF88]"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-tighter">Split de Lucro</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed font-light italic">Pague coprodutores e afiliados de forma automática e instantânea no momento da venda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6">
+        <div class="max-w-4xl mx-auto glass rounded-[4rem] p-12 md:p-20 text-center relative">
+          
+            
+            <h2 class="text-4xl md:text-6xl font-black mb-8 italic">O GRANDE DIA: 10/01</h2>
+            <p class="text-gray-400 mb-12 max-w-lg mx-auto">O lote de fundadores terá TAXA ZERO nos primeiros 30 dias. Não fique de fora da revolução.</p>
+            
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-center bg-white/5 p-2 rounded-3xl border border-white/10">
+                <input type="email" placeholder="Seu melhor e-mail" class="bg-transparent flex-1 px-6 py-4 outline-none font-bold text-[#00FF88]">
+                <button class="btn-primary w-full md:w-auto px-12 py-4 rounded-2xl text-black font-black uppercase tracking-tighter">
+                    GARANTIR VAGA
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/5 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="text-center md:text-left">
+                <img src="scr/icones/catpay__6_-removebg-preview.png" alt="Catewey Full Logo" class="h-8 mb-6 mx-auto md:mx-0">
+                <p class="text-gray-600 text-[10px] tracking-[0.3em] uppercase italic">
+                    Powering the next generation of digital entrepreneurs.
+                </p>
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="#" class="w-12 h-12 rounded-2xl glass flex items-center justify-center hover:border-[#00FF88] transition group">
+                    <i data-lucide="instagram" class="w-5 h-5 group-hover:text-[#00FF88]"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-2xl glass flex items-center justify-center hover:border-[#00FF88] transition group">
+                    <i data-lucide="youtube" class="w-5 h-5 group-hover:text-[#00FF88]"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-2xl glass flex items-center justify-center hover:border-[#00FF88] transition group">
+                    <i data-lucide="message-circle" class="w-5 h-5 group-hover:text-[#00FF88]"></i>
+                </a>
+            </div>
+        </div>
+        <div class="text-center mt-20 opacity-20 text-[10px] tracking-widest">
+            © 2025 CATEWEY TECHNOLOGIES S.A. | CNPJ: 52.891.872/0001-90
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ duration: 1000, once: true });
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('menu-open');
+            const icon = document.getElementById('menu-icon');
+            if(menu.classList.contains('menu-open')) {
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

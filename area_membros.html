@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área de Membros — CatPay Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #020203;
+            --surface: #0a0a0c;
+            --primary: #00ffa3;
+            --primary-glow: rgba(0, 255, 163, 0.2);
+            --secondary: #a855f7;
+            --text-main: #f8fafc;
+            --text-dim: #64748b;
+            --border: rgba(255, 255, 255, 0.06);
+            --sidebar-width: 350px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR DE CONTEÚDO --- */
+        .course-sidebar {
+            width: var(--sidebar-width);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .course-header {
+            padding: 30px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand-cat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .course-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .curriculum {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        /* Estilo dos Capítulos */
+        .chapter {
+            margin-bottom: 10px;
+        }
+
+        .chapter-title {
+            padding: 12px 24px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .lesson-item {
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .lesson-item:hover {
+            background: rgba(255,255,255,0.03);
+        }
+
+        .lesson-item.active {
+            background: rgba(0, 255, 163, 0.05);
+            border-left-color: var(--primary);
+        }
+
+        .lesson-item i {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .lesson-item.active i { color: var(--primary); }
+
+        .lesson-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .lesson-info span {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+        }
+
+        /* --- ÁREA DO PLAYER --- */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            background-image: radial-gradient(circle at 50% -20%, rgba(168, 85, 247, 0.1), transparent 50%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-nav {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .video-container {
+            padding: 0 40px;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .video-player {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Placeholder para o vídeo */
+        .video-placeholder {
+            width: 100%; height: 100%;
+            display: grid; place-items: center;
+            background: linear-gradient(45deg, #050505, #0a0a0c);
+        }
+
+        .play-btn {
+            width: 80px; height: 80px;
+            background: var(--primary);
+            color: #000;
+            border-radius: 50%;
+            display: grid; place-items: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 30px var(--primary-glow);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .play-btn:hover { transform: scale(1.1); }
+
+        .lesson-details {
+            padding: 40px 0;
+        }
+
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .badge-premium {
+            background: rgba(168, 85, 247, 0.15);
+            color: var(--secondary);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .lesson-description {
+            color: var(--text-dim);
+            line-height: 1.8;
+            font-size: 1rem;
+            max-width: 800px;
+        }
+
+        .action-bar {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-action {
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center; gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-action:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-next {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            margin-left: auto;
+        }
+
+        /* Estilo Gato */
+        .cat-float {
+            position: absolute;
+            right: 40px;
+            bottom: 40px;
+            font-size: 3rem;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <aside class="course-sidebar">
+        <div class="course-header">
+            <div class="brand-cat"><i class="fa-solid fa-cat"></i> CATPAY ACADEMY</div>
+            <h2 class="course-title">Dominando o High Ticket</h2>
+        </div>
+
+        <div class="curriculum">
+            <div class="chapter">
+                <div class="chapter-title">
+                    <span>Módulo 1: Fundamentos</span>
+                    <span>25%</span>
+                </div>
+                <div class="lesson-item active">
+                    <i class="fa-solid fa-circle-play"></i>
+                    <div class="lesson-info">
+                        <h4>Boas-vindas ao Game</h4>
+                        <span>04:20</span>
+                    </div>
+                </div>
+                <div class="lesson-item">
+                    <i class="fa-solid fa-circle-check" style="color: var(--primary);"></i>
+                    <div class="lesson-info">
+                        <h4>Mindset de Escala</h4>
+                        <span>12:45</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter">
+                <div class="chapter-title">
+                    <span>Módulo 2: Estratégias</span>
+                </div>
+                <div class="lesson-item">
+                    <i class="fa-solid fa-lock"></i>
+                    <div class="lesson-info">
+                        <h4>Funil de Conversão Cat</h4>
+                        <span>15:10</span>
+                    </div>
+                </div>
+                <div class="lesson-item">
+                    <i class="fa-solid fa-lock"></i>
+                    <div class="lesson-info">
+                        <h4>Copywriting Persuasiva</h4>
+                        <span>08:30</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <nav class="top-nav">
+            <a href="/dashboard" style="color: var(--text-dim); text-decoration: none; font-size: 0.8rem; font-weight: 700;">
+                <i class="fa-solid fa-chevron-left"></i> VOLTAR AO DASHBOARD
+            </a>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span style="font-size: 0.8rem; color: var(--text-dim);">Progresso Total: 12%</span>
+                <div style="width: 100px; height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                    <div style="width: 12%; height: 100%; background: var(--primary); border-radius: 10px;"></div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="video-container">
+            <div class="video-player">
+                <div class="video-placeholder">
+                    <div class="play-btn">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-details">
+                <div class="lesson-header">
+                    <div>
+                        <span class="badge-premium">Módulo 1 • Aula 01</span>
+                        <h1 style="font-size: 2.2rem; margin-top: 10px; font-weight: 800; letter-spacing: -1px;">Boas-vindas ao Game</h1>
+                    </div>
+                    <button class="btn-action" style="border-color: var(--primary); color: var(--primary);">
+                        <i class="fa-solid fa-star"></i> Avaliar Aula
+                    </button>
+                </div>
+
+                <p class="lesson-description">
+                    Nesta aula inaugural, vamos desmistificar o mercado de infoprodutos e entender como a CatPay Global vai acelerar seus resultados. 
+                    Prepare o seu material de anotação e foque nos fundamentos que separam os amadores dos profissionais.
+                </p>
+
+                <div class="action-bar">
+                    <button class="btn-action"><i class="fa-solid fa-file-arrow-down"></i> Material de Apoio (PDF)</button>
+                    <button class="btn-action"><i class="fa-solid fa-message"></i> Dúvidas?</button>
+                    <button class="btn-action btn-next">Próxima Aula <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <i class="fa-solid fa-cat cat-float"></i>
+    </main>
+
+</body>
+</html>

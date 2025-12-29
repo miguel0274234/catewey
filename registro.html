@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatPay — Criar Conta Prime</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #050505;
+            --primary: #04b67b;
+            --primary-light: #00ffaa;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --accent-blue: #0066ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            perspective: 1200px;
+            padding: 20px 0; /* Espaço para scroll no mobile */
+        }
+
+        /* Fundo Dinâmico */
+        .background-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0a1f18 0%, #050505 100%);
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: float 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            50% { transform: translate(5vw, -5vh) scale(1.1); opacity: 0.5; }
+            100% { transform: translate(-2vw, 5vh) scale(0.9); opacity: 0.3; }
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 520px; /* Um pouco mais largo para o registro */
+            padding: 24px;
+            z-index: 10;
+        }
+
+        .login-card {
+            background: linear-gradient(165deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 40px 20px; border-radius: 32px; }
+            h1 { font-size: 1.6rem !important; }
+            .login-wrapper { padding: 12px; }
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 35px;
+            transform: translateZ(30px);
+        }
+
+        .logo-img {
+            max-width: 280px;
+            filter: drop-shadow(0 0 20px rgba(4, 182, 123, 0.2));
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(to bottom, #fff 30%, #64748b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        /* Grid para Nome e Sobrenome no PC */
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 480px) {
+            .input-row { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+            transform: translateZ(20px);
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+            margin-left: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            color: white;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(4, 182, 123, 0.03);
+            box-shadow: 0 0 0 4px rgba(4, 182, 123, 0.15);
+        }
+
+        /* Checkbox Personalizado */
+        .terms-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 25px 12px;
+            cursor: pointer;
+        }
+
+        .terms-group input {
+            accent-color: var(--primary);
+            margin-top: 4px;
+        }
+
+        .terms-group span {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, var(--primary), var(--primary-light));
+            border: none;
+            border-radius: 18px;
+            color: #012a1c;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 30px -10px rgba(4, 182, 123, 0.5);
+            transform: translateZ(40px);
+        }
+
+        .btn-submit:hover {
+            transform: translateZ(50px) translateY(-4px);
+            filter: brightness(1.1);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-layer">
+        <div class="floating-orb" style="width: 500px; height: 500px; background: var(--primary); top: -15%; right: -10%;"></div>
+        <div class="floating-orb" style="width: 400px; height: 400px; background: var(--accent-blue); bottom: -15%; left: -10%; animation-delay: -3s;"></div>
+    </div>
+
+    <div class="login-wrapper">
+        <div class="login-card" id="card">
+            <div class="logo-section">
+                <img src="scr/icones/Design_sem_nome__38_-removebg-preview.png" alt="CatPay Logo" class="logo-img">
+                <h1>Criar conta Cat     </h1>
+                <p class="subtitle">Comece sua jornada financeira hoje.</p>
+            </div>
+
+            <form action="{{ url_for('registro') }}" method="POST">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Nome</label>
+                        <input type="text" name="nome" placeholder="Seu nome" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Sobrenome</label>
+                        <input type="text" name="sobrenome" placeholder="Sobrenome" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>E-mail Pessoal</label>
+                    <input type="email" name="email" placeholder="nome@exemplo.com" required>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Criar Senha</label>
+                        <input type="password" name="senha" placeholder="••••••••" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Confirmar</label>
+                        <input type="password" name="confirma_senha" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <label class="terms-group">
+                    <input type="checkbox" required>
+                    <span>Eu aceito os <a href="#" style="color: var(--primary); text-decoration: none;">Termos de Uso</a> e a Política de Privacidade da CatPay.</span>
+                </label>
+
+                <button type="submit" class="btn-submit">FINALIZAR CADASTRO</button>
+            </form>
+        </div>
+
+        <div class="footer">
+            Já possui acesso? <a href="#">Fazer Login</a>
+        </div>
+    </div>
+
+    
+</body>
+</html>
